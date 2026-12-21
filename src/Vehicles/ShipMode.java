@@ -4,25 +4,34 @@ import Engine.PhysicsIntegrator;
 
 import java.awt.*;
 import java.awt.geom.Point2D;
+import Elements.*;
 
 public class ShipMode extends PlayerVehicle {
-    private PhysicsIntegrator integrator;
-    public ShipMode(Point2D velocity, Shape collisionHitBox,double rotationAngle, PhysicsIntegrator integrator){
+    private static final double THRUST_ACCELERATION = -20.0;
+    public ShipMode(Point2D velocity, Shape collisionHitBox,double rotationAngle){
        super(velocity, collisionHitBox, rotationAngle);
-       this.integrator = integrator;
     }
-    public void thrust(){}
-    public void descend(){}
-    @Override
-    public void handleVelocity(){
-
+    public void thrust(double dt){
+        integrator.modifyVelocityY(velocity, THRUST_ACCELERATION, dt);
     }
-    @Override
-    public void handleRotationAngle(){
-
+    public void descend(double dt){
+        integrator.modifyVelocityY(velocity, 0, dt);
     }
     @Override
-    public void handleCollision(){
+    public void handleVelocity(double dt, boolean isJumpPressed){
+        if (isJumpPressed){
+            thrust(dt);
+        } else{
+            descend(dt);
+        }
+    }
+    @Override
+    public void handleRotationAngle(double dt){
+        double rawAngle = Math.toDegrees(Math.atan2(velocity.getY(), velocity.getX()));
+        rotationAngle = Math.clamp(rawAngle, -45.0, 45.0);
+    }
+    @Override
+    public void handleCollision(TrackElement e){
 
     }
 }
