@@ -1,5 +1,7 @@
 package Elements;
 
+import Vehicles.PlayerVehicle;
+
 import java.awt.*;
 
 public abstract class TrackElement {
@@ -7,7 +9,7 @@ public abstract class TrackElement {
     protected double y;
     protected double height;
     protected double width;
-    protected Shape HitBox;
+    protected Shape hitBox;
 
     public TrackElement(double x, double y, double width, double height) {
         this.x = x;
@@ -28,11 +30,13 @@ public abstract class TrackElement {
     public double getWidth() {
         return this.width;
     }
-    public void scrollTrack(double speed){
-        this.x-=speed;
+    public void scrollTrack(double speed, double dt){
+        this.x-=speed * dt;
+        updateHitBox();
     }
     public Shape getHitBox(){
         return HitBox;
     }
-
+    protected abstract void updateHitBox();
+    public abstract void onCollision(PlayerVehicle vehicle);
 }
