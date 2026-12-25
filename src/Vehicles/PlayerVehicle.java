@@ -14,12 +14,15 @@ public abstract class PlayerVehicle {
     protected boolean isAlive = true;
     protected boolean isOnGround = true;
     protected PhysicsIntegrator integrator;
+    protected double basespeed;
+    protected boolean gravityInverted;
 
     public PlayerVehicle(Point2D velocity, Shape collisionHitBox, double rotationAngle) {
         this.velocity = velocity;
         this.rotationAngle = rotationAngle;
         this.collisionHitBox = collisionHitBox;
         this.integrator = new PhysicsIntegrator(9.8);
+        this.basespeed = velocity.getX();
     }
 
     public PlayerVehicle(Point2D velocity, Shape collisionHitBox) {
@@ -56,4 +59,13 @@ public abstract class PlayerVehicle {
     public PhysicsIntegrator getIntegrator() {
         return integrator;
     }
+    public void invertGravity(){
+        integrator.invertGravity();
+        gravityInverted = !gravityInverted;
+        isOnGround = !isOnGround;
+    }
+    public void applySpeedMultiplier(double multiplier) {
+        velocity.setLocation(basespeed * multiplier, velocity.getY());
+    }
+
 }
