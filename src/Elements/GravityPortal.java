@@ -1,5 +1,7 @@
 package Elements;
 
+import Vehicles.PlayerVehicle;
+
 import java.awt.*;
 
 public class GravityPortal extends Portal{
@@ -7,7 +9,8 @@ public class GravityPortal extends Portal{
         super(color,  x, y, width, height);
     }
 
-    public void visit(PlayerVehicle vehicle){
-        // Use player vehicle to change to ball mode and invert gravity
+    @Override
+    public void applyEffect(PlayerVehicle vehicle){
+        vehicle.invertGravity();
     }
 }
