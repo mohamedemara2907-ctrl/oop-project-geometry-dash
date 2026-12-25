@@ -35,7 +35,7 @@ public abstract class TrackElement {
         updateHitBox();
     }
     public Shape getHitBox(){
-        return HitBox;
+        return hitBox;
     }
     protected abstract void updateHitBox();
     public abstract void onCollision(PlayerVehicle vehicle);
