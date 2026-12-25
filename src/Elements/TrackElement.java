@@ -21,22 +21,29 @@ public abstract class TrackElement {
     public double getX() {
         return this.x;
     }
+
     public double getY() {
         return this.y;
     }
+
     public double getHeight() {
         return this.height;
     }
+
     public double getWidth() {
         return this.width;
     }
-    public void scrollTrack(double speed, double dt){
-        this.x-=speed * dt;
+
+    public void scrollTrack(double speed, double dt) {
+        this.x -= speed * dt;
         updateHitBox();
     }
-    public Shape getHitBox(){
-        return HitBox;
+
+    public Shape getHitBox() {
+        return hitBox;
     }
+
     protected abstract void updateHitBox();
+
     public abstract void onCollision(PlayerVehicle vehicle);
 }
