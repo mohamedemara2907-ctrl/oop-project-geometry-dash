@@ -27,6 +27,10 @@ public class CubeMode extends PlayerVehicle {
             rotationAngle = Math.round(rotationAngle / 90.0) * 90.0 % 360;
         }
     }
+    public void land(){
+        velocity.setLocation(velocity.getX(), 0);
+        isOnGround = true;
+    }
     @Override
     public void handleCollision(TrackElement e){
 
