@@ -47,4 +47,10 @@ public class WaveMode extends PlayerVehicle {
     public void handleCollision(TrackElement e){
 
     }
+    @Override
+    public void applySpeedMultiplier(double multiplier) {
+        super.applySpeedMultiplier(multiplier);
+        this.speed = velocity.getX();
+    }
+
 }
