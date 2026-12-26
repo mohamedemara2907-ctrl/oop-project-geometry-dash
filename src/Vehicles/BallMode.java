@@ -8,8 +8,8 @@ import Engine.*;
 
 public class BallMode extends PlayerVehicle {
     private static final double SPIN_SPEED = 360.0;
-    public BallMode(Point2D velocity, Shape collisionHitBox){
-        super(velocity, collisionHitBox);
+    public BallMode(Point2D velocity, Shape collisionHitBox, double rotationAngle, double x, double y, double width, double height) {
+        super(velocity, collisionHitBox, rotationAngle,x ,y, width, height);
     }
 
     @Override
@@ -25,11 +25,5 @@ public class BallMode extends PlayerVehicle {
     public void handleRotationAngle(double dt){
         rotationAngle = (rotationAngle + SPIN_SPEED * dt) % 360;
     }
-    @Override
-    public void handleCollision(TrackElement e){
-
-    }
-    public void invertGravity(){
-        integrator.invertGravity();
-    }
+    
 }
