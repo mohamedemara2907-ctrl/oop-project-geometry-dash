@@ -5,16 +5,15 @@ import java.awt.geom.Point2D;
 import Elements.TrackElement;
 
 public class CubeMode extends PlayerVehicle {
-    private static final double JUMP_VELOCITY = -15.0;
+    private static final double JUMP_VELOCITY = 15.0;
     private static final double SPIN_SPEED = 360.0;
-    public CubeMode(Point2D velocity, Shape collisionHitBox ,double rotationAngle){
-        super(velocity, collisionHitBox, rotationAngle);
+    public CubeMode(Point2D velocity, Shape collisionHitBox ,double rotationAngle, double x, double y, double width, double height) {
+        super(velocity, collisionHitBox, rotationAngle,  x, y, width, height);
     }
     @Override
     public void handleVelocity(double dt, boolean isJumpPressed){
         if (isJumpPressed && isOnGround){
-            velocity.setLocation(velocity.getX(), JUMP_VELOCITY);
-            isOnGround = false;
+            jump();
         } else if (!isOnGround()){
             integrator.modifyVelocityY(velocity, 0, dt);
         }
@@ -22,13 +21,16 @@ public class CubeMode extends PlayerVehicle {
     @Override
     public void handleRotationAngle(double dt){
         if (!isOnGround){
-            rotationAngle = (rotationAngle + SPIN_SPEED * dt) % 360;
+            if (gravityInverted) {
+                rotationAngle = ((rotationAngle - SPIN_SPEED * dt) + 360) % 360;
+            } else {
+                rotationAngle = (rotationAngle + SPIN_SPEED * dt) % 360;
+            }
         } else {
             rotationAngle = Math.round(rotationAngle / 90.0) * 90.0 % 360;
         }
     }
-    @Override
-    public void handleCollision(TrackElement e){
-
+    public void jump(){
+        applyBoost(JUMP_VELOCITY);
     }
 }
